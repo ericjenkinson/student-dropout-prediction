@@ -34,7 +34,7 @@ The project follows a standard MLOps pipeline structure:
 
 1.  **Clone the repository:**
     ```bash
-    git clone [YOUR_REPO_URL]
+    git clone https://github.com/ericjenkinson/student-dropout-prediction
     cd student-dropout-prediction/
     ```
 
@@ -50,7 +50,7 @@ The project follows a standard MLOps pipeline structure:
     ```
 
 4.  **Data Preparation and Training:**
-    * **Download the Data:** Download the `[Name of CSV File]` from the [UCI Repository Link] and place it into the `data/` directory.
+    * **Download the Data:** Download the data set from [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success) and place it into the `data/` directory.
     * **Run the Training Script:** This cleans the data, trains the XGBoost model, and saves the artifact to the root directory as `model_xgb.bin`.
     ```bash
     python src/train.py
@@ -144,7 +144,7 @@ The prediction service is hosted on Google Cloud Run, utilizing a containerized 
 ### 5.2. Live Service URL  
 You can interact with the live deployed service using the following URL.
 
-Service URL: https://[YOUR-CLOUD-RUN-SERVICE-URL] (Replace this placeholder with the URL obtained after deployment)
+Service URL: [https://dropout-api-j43y2z6hkq-ue.a.run.app/predict](https://dropout-api-j43y2z6hkq-ue.a.run.app/predict) 
 
 ### 5.3. Verification via curl
 To prove the service is running, you can execute the same curl command using the public URL.
@@ -153,7 +153,7 @@ Bash
 
 # Example curl command hitting the deployed service
 ```Bash
-curl -X POST https://[YOUR-CLOUD-RUN-SERVICE-URL]/predict \
+curl -X POST https://dropout-api-j43y2z6hkq-ue.a.run.app/predict \
 -H "Content-Type: application/json" \
 -d '{
     "marital_status": 1, 

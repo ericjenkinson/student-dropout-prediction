@@ -1,24 +1,20 @@
-# Dockerfile
+FROM python:3.12-slim
 
-# Use a lean Python 3.12 base image
-FROM python:3.12-slim  
+# Don't buffer stdout/stderr (helps with logs)
+ENV PYTHONUNBUFFERED=1
 
-# Set working directory inside the container
 WORKDIR /app
 
-# 1. Copy dependencies and install them
 COPY requirements.txt .
-# Use --no-cache-dir to keep the image smaller
 RUN pip install --no-cache-dir -r requirements.txt
 
-# 2. Copy the model artifact and the serving script
-# NOTE: Using the XGBoost model name established earlier
+# Put model and app in /app
 COPY model_xgb.bin .
 COPY src/predict.py .
 
-# 3. Expose the port that the service will run on
-EXPOSE 9696
+# Cloud Run will set PORT at runtime; default to 8080 for local
+ENV PORT=8080
+EXPOSE 8080
 
-# 4. Production startup command using Gunicorn
-# The command starts the Flask app defined in the 'predict' module as 'app'.
-CMD ["gunicorn", "--bind", "0.0.0.0:9696", "predict:app"]
+# Use *shell-form* CMD so $PORT is expanded by /bin/sh
+CMD gunicorn --bind 0.0.0.0:$PORT predict:app
